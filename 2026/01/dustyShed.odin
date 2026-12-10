@@ -15,7 +15,19 @@ contains :: proc(values: []int, val: int) -> bool {
 	return false
 }
 
-calculate :: proc(list: []int) {
+compareDesc :: proc(a, b: int) -> int {
+	if a < b do return 1
+	if a > b do return -1
+	return 0
+}
+
+compareAsc :: proc(a, b: int) -> int {
+	if a > b do return 1
+	if a < b do return -1
+	return 0
+}
+
+calculate :: proc(list: []int, isSecondTask: bool = false) {
 	counts := make(map[int]int)
 	defer delete(counts)
 
@@ -28,11 +40,7 @@ calculate :: proc(list: []int) {
 		append(&vals, v)
 	}
 
-	sort.quick_sort_proc(vals[:], proc(a, b: int) -> int {
-		if a < b do return 1
-		if a > b do return -1
-		return 0
-	})
+	sort.quick_sort_proc(vals[:], compareAsc if isSecondTask else compareDesc)
 
 	result := 1
 	for k, v in counts {
@@ -42,7 +50,7 @@ calculate :: proc(list: []int) {
 		}
 	}
 
-	fmt.println("Result: ", result)
+	fmt.println("Result: ", result, "\n")
 }
 
 getData :: proc(filepath: string) -> ([]int, bool) {
@@ -72,17 +80,20 @@ getData :: proc(filepath: string) -> ([]int, bool) {
 }
 
 main :: proc() {
-	l := []int{2, 3, 2, 5, 4, 7, 2, 3, 3, 2, 9, 7}
-	l1 := []int{57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76}
+	l := []int{57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76}
 
-	l3, ok := getData("data.dat")
+	l1, ok := getData("dustyShed.data")
 	if !ok {
 		fmt.println("ERROR!")
 		return
 	}
-	defer delete(l3)
+	defer delete(l1)
 
-	fmt.println("Length of data: ", len(l3))
+	fmt.println("Length of data: ", len(l1), "\n")
 
-	calculate(l3)
+	fmt.println("First Task (most):")
+	calculate(l1)
+
+	fmt.println("Second Task (least):")
+	calculate(l1, true)
 }
