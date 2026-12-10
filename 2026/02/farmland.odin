@@ -1,21 +1,20 @@
 package main
 
 import "core:fmt"
-import "core:strings"
 
 travel :: proc(waypoints, program: string) {
 	fmt.println("\nProgram: ", program)
 
-	currentPos := 1
+	currentPos := 0
 
 	for p in program {
-		stepCount := 0
-		for c in waypoints[currentPos:] {
-			if c == p && stepCount > 0 {
-				currentPos += stepCount
+		for step := 1; step <= len(waypoints); step += 1 {
+			tmpPos := (currentPos + step) % len(waypoints)
+
+			if waypoints[tmpPos] == u8(p) {
+				currentPos += step
 				break
 			}
-			stepCount += 1
 		}
 	}
 
@@ -32,5 +31,5 @@ main :: proc() {
 	travel(l, p)
 	travel(l, p1)
 	travel(l, p2)
-	travel(strings.repeat(l, int(len(program) / len(l)) + 1), program)
+	travel(l, program)
 }
