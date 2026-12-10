@@ -32,5 +32,5 @@ main :: proc() {
 	travel(l, p)
 	travel(l, p1)
 	travel(l, p2)
-	travel(strings.repeat(l, 1000), program)
+	travel(strings.repeat(l, int(len(program) / len(l)) + 1), program)
 }
